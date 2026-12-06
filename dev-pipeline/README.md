@@ -52,7 +52,7 @@ antigravity/install.py              # 공통 정책과 H 스킬을 Antigravity �
 /plugin install dev-pipeline@my-ai-functions
 ```
 
-세션 재시작 후 적용. `marketplace add`는 git URL·GitHub `owner/repo`·로컬 디렉토리 경로를 받는다 (사내망 주의사항은 아래 '사내망' 섹션).
+세션 재시작 후 적용. `marketplace add`는 git URL·GitHub `owner/repo`·로컬 디렉토리 경로를 받는다 (폐쇄망 주의사항은 아래 '폐쇄망' 섹션).
 
 ### 팀 강제 (구 zip 방식의 "클론하면 전원 적용" 복원)
 
@@ -141,9 +141,9 @@ python3 dev-pipeline/antigravity/install.py
 
 새 세션에서 표시 문구 수정(L), 단순 동작 변경(M), 인증·인가 동작 변경(H)을 각각 요청해 실행 경로를 확인한다. L/M에서는 H 스킬을 로드하지 않고, H에서만 스킬의 검증 절차를 적용한다. Claude는 플러그인 상태, Codex는 `codex debug prompt-input`, Antigravity는 설정의 **Skills & Rules** 또는 CLI의 `/skills`에서 설치 상태를 확인할 수 있다.
 
-## 사내망
+## 폐쇄망
 
-- `marketplace add`가 문서상 지원하는 소스는 git URL(HTTPS)·GitHub `owner/repo`·marketplace.json URL·로컬 디렉토리 경로다. SSH URL은 문서화돼 있지 않다 — 사내 git 인증이 번거로우면 **레포를 클론해 로컬 경로로 추가**하는 방식이 가장 확실하고 오프라인에서도 동작한다.
+- `marketplace add`가 문서상 지원하는 소스는 git URL(HTTPS)·GitHub `owner/repo`·marketplace.json URL·로컬 디렉토리 경로다. SSH URL은 문서화돼 있지 않다 — 내부 git 인증이 번거로우면 **레포를 클론해 로컬 경로로 추가**하는 방식이 가장 확실하고 오프라인에서도 동작한다.
 - 서드파티 마켓플레이스의 자동 업데이트는 기본 비활성 — 그대로 두는 것을 권장한다. 자동 업데이트를 켜면 VPN 단절 상태에서 갱신 실패 시 플러그인이 일시적으로 사라질 수 있다. 업데이트는 VPN 연결 상태에서 수동으로.
 
 ## 업데이트 · 버전

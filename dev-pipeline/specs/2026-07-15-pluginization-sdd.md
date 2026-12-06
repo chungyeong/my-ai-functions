@@ -36,7 +36,7 @@ dev-pipeline-plugin/                   # git repo = 셀프 마켓플레이스
 ├─ PARITY.md                           # 듀얼 포트 동기화 체크리스트
 ├─ CHANGELOG.md
 ├─ .gitattributes                      # eol 규칙 (§5)
-└─ README.md                           # 한글: 설치 2모드·마이그레이션·튜닝·사내망·주의
+└─ README.md                           # 한글: 설치 2모드·마이그레이션·튜닝·폐쇄망·주의
 ```
 
 ## 3. Claude Code 플러그인 설계
@@ -88,8 +88,8 @@ README 필수 섹션: 구 zip 설치 프로젝트에서 ① 루트 CLAUDE.md의 
 - 구 README 노브 보존: hook 승격(PreToolUse 차단·push 차단), `.claude/rules/` paths frontmatter,
   세션 모델 구성 권고 — README 튜닝 노브 절에 유지.
 
-### 3.7 사내망·업데이트 (finding #12, #16)
-README '사내망' 섹션: 문서화된 소스만 안내(git URL·GitHub shorthand·로컬 경로 — SSH URL은 공식 미문서화라
+### 3.7 폐쇄망·업데이트 (finding #12, #16)
+README '폐쇄망' 섹션: 문서화된 소스만 안내(git URL·GitHub shorthand·로컬 경로 — SSH URL은 공식 미문서화라
 권장하지 않음, 로컬 클론 폴백을 1순위로), marketplace auto-update 비활성 유지(기본값) + VPN 단절 리스크,
 수동 `/plugin update` 절차. 버전 확인법: 헌법 스탬프(세션에서 식별 가능) + plugin.json.
 
@@ -161,7 +161,7 @@ M급 스모크 테스트(TIER 선언·위임·리포트 포맷 확인 + 새 세�
 
 #1 스킬 경로→§4.1 · #2 네임스페이스→§3.2 · #3 마이그레이션→§3.5 · #4 inject.sh 삭제→§3.1 ·
 #5 서브에이전트 도달→§3.1 · #6 팀 강제→§3.4 · #7 옵트아웃→§3.4 · #8 충돌 우선순위→§3.1 ·
-#9 exec 샌드박스→§4.3 · #10 install 멱등→§4.4 · #11 튜닝 채널→§3.6 · #12 사내망→§3.7 ·
+#9 exec 샌드박스→§4.3 · #10 install 멱등→§4.4 · #11 튜닝 채널→§3.6 · #12 폐쇄망→§3.7 ·
 #13 허위 문장→§3.3 · #14 컨텍스트 격리→§4.3 · #15 32KiB/근접우선→§4.4 · #16 버전 스탬프→§3.1,§3.7 ·
 #17 후속 단계→§3.8 · #18 Windows→§4.4 · U1 역할 계약→§4.2 · U2 동시 6→§4.3 · U3 드리프트→§5
 
@@ -170,7 +170,7 @@ M급 스모크 테스트(TIER 선언·위임·리포트 포맷 확인 + 새 세�
 1차 감사(conformance FAIL·preservation PASS·scripts FAIL) finding → 조치:
 - 설치 검증 대상 교정(스킬 루트 → 스킬 등록 라인) + 오버라이드 시 검증 강등 → §4.1, 스크립트 3종
 - 마커 손상 시 무수정 중단·라인 앵커 → §4.4, 스크립트 3종
-- README 보강: Codex 하드 격리 절차(codex exec, 별도 터미널) · 사내망 섹션 · repo 단위 `.agents/skills` 안내 ·
+- README 보강: Codex 하드 격리 절차(codex exec, 별도 터미널) · 폐쇄망 섹션 · repo 단위 `.agents/skills` 안내 ·
   lite 모델 라우팅 미보장 명시 · 마이그레이션 검증 명령을 dev-pipeline 산출물 5+1개로 한정
 - 구 튜닝 노브 복원: hook 승격 · `.claude/rules/` paths frontmatter · 세션 모델 구성 권고
 - SDD 자체 정정: SSH URL 권장 철회(§3.7 — 공식 미문서화), .gitattributes ps1 예외 명문화(§5)
