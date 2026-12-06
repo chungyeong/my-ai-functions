@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# guardrails git-hook: 보호 브랜치로의 push 차단 (원격 ref 기준 — refspec 변형에 강함).
+# stdin: "<local ref> <local sha> <remote ref> <remote sha>" 줄들.
+# 우회: GUARDRAILS_SKIP=1 git push ...  (또는 --no-verify)
+# 로컬 훅 체이닝: repo 자체의 .git/hooks/pre-push 가 있으면 stdin을 보존해 이어서 실행한다.
+#
+# D4: git 훅은 Claude 훅(protect_branches.py)과 달리 ask(사용자 확인) 응답을 받을 수 없다 —
+# exit 1이면 무조건 하드 차단이다. develop·release/*는 실워크플로(stg 배포 등)에서 정상적으로
+# push되는 브랜치라 여기서 하드 차단하면 실제 배포가 매번 막힌다. 그래서 git 훅 기본 목록은
+# master, main만 유지하고, develop/release/*는 Claude 훅 쪽 ask 흐름에 맡긴다.
+set -u
+
+[ "${GUARDRAILS_SKIP:-0}" = "1" ] && exec cat > /dev/null
+
+PROTECTED="${GUARDRAILS_PROTECTED_BRANCHES:-master,main}"
+stdin="$(cat)"
+
+while IFS=' ' read -r _local _lsha remote_ref _rsha; do
+  [ -z "${remote_ref:-}" ] && continue
+  case "$remote_ref" in refs/heads/*) ;; *) continue ;; esac   # 태그 push 등은 허용
+  target="${remote_ref#refs/heads/}"
+  IFS=',' read -ra pats <<< "$PROTECTED"
+  for pat in "${pats[@]}"; do
+    pat="$(echo "$pat" | xargs)"
+    # shellcheck disable=SC2254
+    case "$target" in
+      $pat)
+        echo "[guardrails] '$target'는 보호 브랜치입니다 — 직접 push 금지." >&2
+        echo "push/배포/merge는 승인 사항입니다. (우회: GUARDRAILS_SKIP=1)" >&2
+        exit 1
+        ;;
+    esac
+  done
+done <<< "$stdin"
+
+local_hook="$(git rev-parse --git-path hooks)/pre-push"
+if [ -x "$local_hook" ] && [ "$local_hook" != "$0" ]; then
+  printf '%s\n' "$stdin" | exec "$local_hook" "$@"
+fi
+exit 0

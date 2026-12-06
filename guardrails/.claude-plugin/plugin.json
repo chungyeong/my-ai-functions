@@ -1,0 +1,16 @@
+{
+  "name": "guardrails",
+  "version": "0.3.2",
+  "description": "상시 안전 훅 6종: 보호 브랜치 commit/push 차단, 시크릿 파일 저장 차단, 서브에이전트 종료 후 git 감사, 작업 컨텍스트(repo/branch/upstream 격차/kube-context) 각인, 파괴적 작업 대상 증명(kubectl·argocd·helm·SQL·COALESCE 없는 UPSERT), API 계약 변경 시 짝 스펙 레포 미반영 경고. 전부 사고 이력 기반.",
+  "author": {
+    "name": "chungyeong",
+    "email": "59188668+chungyeong@users.noreply.github.com"
+  },
+  "keywords": [
+    "hooks",
+    "safety",
+    "git",
+    "secrets",
+    "guardrails"
+  ]
+}

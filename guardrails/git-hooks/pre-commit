@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# guardrails git-hook: 보호 브랜치 commit 차단 + staged 시크릿 검사.
+# 에이전트(Claude/Codex)든 사람이든 git 레벨에서 동일하게 강제된다.
+# 우회: GUARDRAILS_SKIP=1 git commit ...  (또는 --no-verify)
+# 예외 브랜치 설정: GUARDRAILS_PROTECTED_BRANCHES="main,release/*"
+# 로컬 훅 체이닝: repo 자체의 .git/hooks/pre-commit 이 있으면 이어서 실행한다.
+#
+# D4: git 훅은 Claude 훅(protect_branches.py)과 달리 ask(사용자 확인) 응답을 받을 수 없다 —
+# exit 1이면 무조건 하드 차단이다. develop·release/*는 실워크플로(stg 배포 등)에서 정상적으로
+# push되는 브랜치라 여기서 하드 차단하면 실제 배포가 매번 막힌다. 그래서 git 훅 기본 목록은
+# master, main만 유지하고, develop/release/*는 Claude 훅 쪽 ask 흐름에 맡긴다.
+set -u
+
+[ "${GUARDRAILS_SKIP:-0}" = "1" ] && exit 0
+
+PROTECTED="${GUARDRAILS_PROTECTED_BRANCHES:-master,main}"
+
+branch="$(git branch --show-current 2>/dev/null || true)"
+if [ -n "$branch" ]; then
+  IFS=',' read -ra pats <<< "$PROTECTED"
+  for pat in "${pats[@]}"; do
+    pat="$(echo "$pat" | xargs)"
+    # shellcheck disable=SC2254
+    case "$branch" in
+      $pat)
+        echo "[guardrails] '$branch'는 보호 브랜치입니다 — 직접 commit 금지." >&2
+        echo "feature 브랜치를 만드세요: git checkout -b <feature>  (우회: GUARDRAILS_SKIP=1)" >&2
+        exit 1
+        ;;
+    esac
+  done
+fi
+
+# staged 추가 라인에서 시크릿 프리픽스 검사.
+# placeholder 판정은 매치 문자열 자체(-oE)에만 적용 — 같은 줄의 <token> 태그 등
+# 주변 문맥으로 진짜 시크릿이 통과하는 우회를 막는다.
+SECRET_RE='(glpat-[A-Za-z0-9_-]{15,}|xox[baprs]-[A-Za-z0-9-]{10,}|ghp_[A-Za-z0-9]{30,}|sk-ant-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY)'
+PLACEHOLDER_RE='xxxx|XXXX|dummy|DUMMY|example|EXAMPLE|placeholder'
+hits="$(git diff --cached -U0 2>/dev/null | grep -E '^\+' | grep -vE '^\+\+\+' | grep -oE "$SECRET_RE" | grep -vE "$PLACEHOLDER_RE" || true)"
+if [ -n "$hits" ]; then
+  echo "[guardrails] staged 변경에 시크릿으로 보이는 값이 있습니다 — commit 차단:" >&2
+  echo "$hits" | head -3 | sed 's/\(.\{60\}\).*/\1.../' >&2
+  echo "값은 환경변수·credential helper·CI masked variable로 주입하세요. (우회: GUARDRAILS_SKIP=1)" >&2
+  exit 1
+fi
+
+# 로컬 훅 체이닝 (global core.hooksPath가 로컬 훅을 가리는 것 방지)
+local_hook="$(git rev-parse --git-path hooks)/pre-commit"
+if [ -x "$local_hook" ] && [ "$local_hook" != "$0" ]; then
+  exec "$local_hook" "$@"
+fi
+exit 0

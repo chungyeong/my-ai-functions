@@ -1,0 +1,15 @@
+{
+  "description": "Injects the Engineering OS constitution (tiers, delegation, gates) at session start",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/constitution.md\""
+          }
+        ]
+      }
+    ]
+  }
+}

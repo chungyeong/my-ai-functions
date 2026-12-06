@@ -1,0 +1,15 @@
+Execute the commit/push pipeline in order. **Stop on a failed gate. Before commit, leave changes uncommitted. After commit, stop before push.** Args (optional): `--no-push` skips push; remaining text is the commit message.
+
+1. **Pre-check**: `git status --porcelain` + `git diff --stat` + `git diff --cached --stat` (exit only when status is empty). `git branch --show-current` — if on a protected branch (`master`/`main`/`develop`/`release/*`), stop and propose a feature branch. Exclude unintended files (secrets, large binaries).
+2. **Prepare the commit**: update an existing `[Unreleased]` section when the project requires a changelog entry for the change. Stage only intended changes. Then inspect `git diff --cached --check`, `git diff --cached --stat`, and the complete `git diff --cached`. The index is the commit artifact. If a staged path or hunk is not intended, stop and ask the user. Do not unstage or alter it. Run `git write-tree` and retain the printed tree ID as `STAGED_TREE` in the task context. If staging changes later, repeat this step and invalidate results tied to the earlier tree.
+3. **Pre-commit gates**: run project-required gates. Use existing tools for optional checks that cover the staged changes or affected build targets. For cosmetic changes, inspect the staged diff and run a focused syntax or formatting check only if relevant.
+   - `build.gradle*` -> `./gradlew detekt` -> `./gradlew test` (+ `koverVerify` if present)
+   - `go.mod` -> `golangci-lint run` -> `go test ./...`
+   - `package.json` -> `tsc --noEmit` (if tsconfig exists) -> lint -> test (defined scripts only)
+   - Changed hook scripts -> `python3 -m py_compile` or `bash -n` and their relevant suite.
+   - Verify zero new warnings. Never weaken assertions to pass — fix the logic.
+   - Reuse a passing result only when its command, relevant inputs and environment match and its `VERIFIED_TREE` equals `STAGED_TREE`. During verification, record the tree only if the checked files match it and no unstaged or untracked inputs affect the check. Run affected checks on the matching worktree when possible, or use an isolated snapshot of `STAGED_TREE` if there are conflicting edits. Always let required hooks run.
+   - For noisy output, keep the exit status and a short summary; inspect details on failure.
+4. **Commit**: before committing, run `git write-tree` again and compare its output to the recorded `STAGED_TREE`; on mismatch, repeat final staging inspection and gates. Then commit, inspect `git log -1 --stat`, and compare `git rev-parse "HEAD^{tree}"` with `STAGED_TREE`. If the commit differs, stop and report the unexpected changes. Keep the commit available for inspection.
+5. **Push** (unless `--no-push`): reuse pre-commit results only when `HEAD^{tree}` equals `STAGED_TREE`. If a hook or later edit changed the committed tree or a gate input, rerun the affected gate. Then push. If blocked by git hook on a protected branch, do not bypass — report to user.
+6. **Report (Korean)**: 1 table `단계 | 명령 | 결과` + commit hash and push status.

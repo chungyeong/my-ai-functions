@@ -1,0 +1,18 @@
+{
+  "name": "dev-pipeline",
+  "version": "4.2.2",
+  "description": "Shared L/M/H engineering workflow with focused regression tests and risk-based reviews (correctness/test-integrity). Includes the tier H skill, derive-from-source and bulk-scan skills, 6 role agents, and /cp and /adv-review commands.",
+  "author": {
+    "name": "chungyeong",
+    "email": "59188668+chungyeong@users.noreply.github.com"
+  },
+  "keywords": [
+    "sdd",
+    "tdd",
+    "pipeline",
+    "adversarial-review",
+    "audit",
+    "test-integrity",
+    "source-fidelity"
+  ]
+}

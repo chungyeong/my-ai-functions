@@ -1,0 +1,29 @@
+{
+  "name": "my-ai-functions",
+  "description": "AI tools — Claude Code plugins",
+  "owner": {
+    "name": "chungyeong"
+  },
+  "plugins": [
+    {
+      "name": "dev-pipeline",
+      "source": "./dev-pipeline",
+      "description": "Spec-driven Engineering OS: 작업별 L/M/H tiering, 구현 전 계획 리뷰, 우회 테스트, 병렬 구현, 적대적 리뷰(correctness/test-integrity) + 조건부 conformance 리뷰·감사 + derive-from-source·bulk-scan 런북 + /cp, /adv-review commands"
+    },
+    {
+      "name": "guardrails",
+      "source": "./guardrails",
+      "description": "상시 안전 훅 6종: 보호 브랜치 commit/push 차단, 시크릿 파일 저장 차단, 서브에이전트 git 사후 감사, 작업 컨텍스트 각인, 파괴적 작업 대상 증명, API 계약 변경 시 스펙 레포 미반영 경고"
+    },
+    {
+      "name": "study-pack",
+      "source": "./study-pack",
+      "description": "원문→학습 자료 재가공 런북: S/M/L 등급, 원문 고정(해시·추출 손실), 주제 원장, 원문 전용 감사(이전 노트 증거 금지), 수정 반영 grep 확인, 검증 감사, where 기계 재생성, HTML/PDF 빌드·문자 보존 검사"
+    },
+    {
+      "name": "token-wise",
+      "source": "./token-wise",
+      "description": "토큰 효율 직격: 자동 압축 임계 주입(발동 490k — 26세션 재생 무릎), /verify·/token-doctor(opusplan·Tool Search 기준)·/slim-context(Artifact 끄기+ENABLE_TOOL_SEARCH=true)·/harness-evolve(오프라인 하네스 개선) 커맨드, Explore→haiku 오버라이드, digest 격리 에이전트, 압축 임박 statusline, agent-cost 비용 집계기"
+    }
+  ]
+}

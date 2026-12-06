@@ -1,0 +1,25 @@
+{
+  "description": "token-wise: SessionStart 시 자동 압축 임계를 1회 주입(플러그인은 env 를 실을 수 없어 훅이 유일한 경로) · UserPromptSubmit 시 프롬프트 패턴에 맞는 커맨드를 한 줄 넛지. 둘 다 stdout 이 컨텍스트로 주입되는 것이 공식 보장되는 이벤트다 (PreCompact 는 decision:block 만 지원해 폐기)",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/ensure-compact-env.py\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nudge.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "token-wise",
+  "version": "0.9.1",
+  "description": "토큰 효율 직격 도구: SessionStart 훅이 자동 압축 임계(CLAUDE_CODE_AUTO_COMPACT_WINDOW 용량 + CLAUDE_AUTOCOMPACT_PCT_OVERRIDE %)를 주입 — 기본 발동 490k. 26세션 재생 실측으로 잡은 무릎이고, 기본값(≈1M 방치)은 매 응답이 컨텍스트 전체를 재과금한다. repo 기본값이 바뀌면 우리가 쓴 값만 1회 갱신하고 사용자가 정한 값은 건드리지 않는다. /verify(행동 계약 기반 런타임 검증), /token-doctor(다중 프로필 환경 최적화 점검·유지 — opusplan·medium effort·Tool Search 기준, 승인 게이트 적용), /slim-context(settings.json 에 enableArtifact:false + env.ENABLE_TOOL_SEARCH=true — 미리보기·승인·백업 후 적용), /harness-evolve(오프라인 실패 궤적 기반 하네스 개선 — Harvest→Propose→Probe→Compose, 비대화 방지·승인 게이트), Explore 오버라이드(탐색을 haiku로 — 10x→1x), digest 에이전트(대량 출력 격리), UserPromptSubmit 커맨드 넛지 훅, 압축 임박을 표시하는 statusline, agent-cost 디스패치 비용 집계기.",
+  "author": {
+    "name": "chungyeong",
+    "email": "59188668+chungyeong@users.noreply.github.com"
+  },
+  "keywords": [
+    "token-efficiency",
+    "context",
+    "compaction",
+    "model-routing",
+    "statusline"
+  ]
+}

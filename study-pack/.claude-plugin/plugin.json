@@ -1,0 +1,9 @@
+{
+  "name": "study-pack",
+  "version": "1.1.0",
+  "description": "원문 자료(뉴스·논문·강의 슬라이드·교육 과정 전체)를 학습 자료(노트·교재 HTML/PDF)로 재가공하는 런북. S/M/L 등급 → 원문 고정 → 주제 원장 → 집필 → 원문 전용 감사 → 수정 반영 확인 → 검증 감사 → 원장 정합 → 빌드·렌더 검사. 표준 라이브러리 생성기·검사기 포함.",
+  "author": {
+    "name": "chungyeong"
+  },
+  "keywords": ["study", "textbook", "source-fidelity", "audit", "runbook"]
+}
